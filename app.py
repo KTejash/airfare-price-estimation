@@ -74,20 +74,42 @@ st.markdown("""
         color: #e2e8f0 !important;
     }
 
-    /* Metric Cards */
-    [data-testid="stMetricValue"] {
-        font-size: 1.85rem !important;
+    /* Metric Cards - prevent text truncation/hiding on browser zoom */
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] > div {
+        font-size: clamp(1.05rem, 2.0vw, 1.75rem) !important;
         font-weight: 800 !important;
         color: #38bdf8 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        word-break: break-word !important;
+        line-height: 1.2 !important;
     }
-    [data-testid="stMetricLabel"] {
-        font-size: 0.92rem !important;
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] > div,
+    [data-testid="stMetricLabel"] p {
+        font-size: clamp(0.75rem, 1.05vw, 0.92rem) !important;
         font-weight: 600 !important;
         color: #94a3b8 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        word-break: break-word !important;
+        line-height: 1.3 !important;
     }
-    [data-testid="stMetricDelta"] {
+    [data-testid="stMetricDelta"],
+    [data-testid="stMetricDelta"] > div {
         color: #34d399 !important;
-        font-size: 0.85rem !important;
+        font-size: clamp(0.72rem, 0.95vw, 0.85rem) !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        word-break: break-word !important;
+        line-height: 1.3 !important;
+    }
+    [data-testid="stMetric"] {
+        overflow: visible !important;
     }
 
     /* Container borders */
@@ -96,14 +118,20 @@ st.markdown("""
         border: 1px solid #334155 !important;
         border-radius: 12px !important;
         padding: 12px !important;
+        overflow: visible !important;
     }
 
-    /* Tabs */
+    /* Tabs - wrap on zoom instead of hiding behind scroll arrow */
+    div[data-baseweb="tab-list"] {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
     button[data-baseweb="tab"] {
         font-size: 0.95rem !important;
         font-weight: 600 !important;
         color: #64748b !important;
         padding: 10px 14px !important;
+        white-space: normal !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
         color: #38bdf8 !important;
@@ -171,6 +199,17 @@ st.markdown("""
     div[data-testid="stRadio"] {
         background-color: #1e293b !important;
         border-radius: 8px !important;
+    }
+    div[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+        height: auto !important;
+        min-height: 38px !important;
+    }
+    div[data-testid="stSelectbox"] [data-baseweb="select"] span,
+    div[data-testid="stSelectbox"] [data-baseweb="select"] div {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        line-height: 1.3 !important;
     }
 </style>
 """, unsafe_allow_html=True)
