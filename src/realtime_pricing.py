@@ -39,6 +39,35 @@ def normalize_carrier_name(raw_name: str) -> str:
     return raw_name.strip()
 
 
+def _safe_get_flights(query):
+    """Calls fast_flights.get_flights, filtering out unpriced entries if the upstream parser hits IndexError."""
+    import fast_flights
+    try:
+        return fast_flights.get_flights(query)
+    except IndexError:
+        import json
+        from selectolax.lexbor import LexborHTMLParser
+        from fast_flights.fetcher import fetch_flights_html
+        from fast_flights.parser import parse_js
+
+        html = fetch_flights_html(query)
+        script = LexborHTMLParser(html).css_first(r"script.ds\:1")
+        if not script:
+            return []
+        js_text = script.text()
+        prefix, rest = js_text.split("data:", 1)
+        data_str, suffix = rest.rsplit(",", 1)
+        payload = json.loads(data_str)
+        if len(payload) > 3 and payload[3] and payload[3][0]:
+            payload[3][0] = [
+                k for k in payload[3][0]
+                if isinstance(k, list) and len(k) > 1
+                and isinstance(k[1], list) and len(k[1]) > 0
+                and isinstance(k[1][0], list) and len(k[1][0]) > 1
+            ]
+        return parse_js(f"{prefix}data:{json.dumps(payload)},{suffix}")
+
+
 def get_cache_key(src_code: str, dst_code: str, target_date: str, cabin_class: str) -> str:
     return f"{src_code}_{dst_code}_{target_date}_{cabin_class.lower()}"
 
@@ -85,7 +114,7 @@ def fetch_realtime_flights(
             currency="INR"
         )
 
-        res = fast_flights.get_flights(query)
+        res = _safe_get_flights(query)
         flight_items: List[Dict[str, Any]] = []
         carrier_best: Dict[str, Dict[str, Any]] = {}
 
