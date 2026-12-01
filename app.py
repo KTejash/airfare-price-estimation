@@ -373,40 +373,6 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
         sname = s.get("name", "Connecting Hub")
         stier = s.get("tier", "Hub")
         stop_js = f"""
-  // ── 1-STOP FLIGHT ──
-  var arc1 = arcPath([{slat_p},{slon_p}],[{slat2_p},{slon2_p}],60,0.18);
-  var arc2 = arcPath([{slat3_p},{slon3_p}],[{slat4_p},{slon4_p}],60,0.18);
-  var arc  = arc1.concat(arc2);
-  [arc1,arc2].forEach(function(a){{
-    L.polyline(a,{{color:'#38bdf8',weight:16,opacity:0.07}}).addTo(map);
-    L.polyline(a,{{color:'#38bdf8',weight:7, opacity:0.20}}).addTo(map);
-    L.polyline(a,{{color:'#fbbf24',weight:2.5,opacity:1,dashArray:'10 6'}}).addTo(map);
-  }});
-  var stopH=`<div style="position:relative;width:36px;height:36px;">
-    <div class="pulse-ring" style="background:#f59e0b;opacity:0.5;animation-delay:.2s;"></div>
-    <div class="pulse-ring" style="background:#f59e0b;opacity:0.3;animation-delay:.9s;"></div>
-    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-      width:18px;height:18px;background:#f59e0b;border-radius:50%;
-      border:3px solid #fff;box-shadow:0 0 14px #f59e0b;"></div>
-  </div>`;
-  L.marker([{slat5_p},{slon5_p}],{{icon:L.divIcon({{html:stopH,className:'',iconSize:[36,36],iconAnchor:[18,18]}}),zIndexOffset:150}})
-    .addTo(map)
-    .bindPopup(`<b style="color:#f59e0b;font-size:14px;">&#x1F504; STOPOVER</b><br>
-      <b>{sname}</b><br>IATA:<b>{scode}</b> | Tier:{stier}<br>
-      <span style="color:#94a3b8;">~1.5-2 hr layover</span>`);
-  ['Leg&nbsp;1','Leg&nbsp;2'].forEach(function(lbl,i){{
-    var midPt=i===0?arc1[Math.floor(arc1.length/2)]:arc2[Math.floor(arc2.length/2)];
-    L.marker(midPt,{{icon:L.divIcon({{html:`<div style="background:rgba(10,15,30,0.88);color:#fbbf24;border:1.5px solid #fbbf24;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;">&#x2708; `+lbl+`</div>`,className:'',iconAnchor:[32,12]}}),interactive:false,zIndexOffset:400}}).addTo(map);
-  }});
-""".format(
-    slat_p=f"{lat1},{lon1}", slon_p=f"{slat},{slon}",
-    slat2_p=f"{lat1}", slon2_p="",
-    slat3_p="", slon3_p="",
-    slat4_p="", slon4_p="",
-    slat5_p=slat, slon5_p=slon,
-            )
-        # rebuild with correct values using simple format
-        stop_js = f"""
   // 1-STOP FLIGHT: two arcs
   var arc1 = arcPath([{lat1},{lon1}],[{slat},{slon}],60,0.18);
   var arc2 = arcPath([{slat},{slon}],[{lat2},{lon2}],60,0.18);
