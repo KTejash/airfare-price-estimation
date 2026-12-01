@@ -432,7 +432,7 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
     L.marker(midPt,{{icon:L.divIcon({{html:`<div style="background:rgba(10,15,30,.9);color:#fbbf24;border:1.5px solid #fbbf24;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;">` + lbl + `</div>`,className:'',iconAnchor:[32,12]}}),interactive:false,zIndexOffset:400}}).addTo(map);
   }});
 """
-        info_stop = f"<div class='row' style='color:#f59e0b;'>&#x1F504; 1-Stop via {scode}</div>"
+        info_stop = f"<div class='row' style='color:#f59e0b;'>&#x1F504; Simulated Stopover: <b>{scode}</b></div>"
     else:
         stop_js = f"""
   // DIRECT FLIGHT: single arc
@@ -443,7 +443,7 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
   var mid=arc[Math.floor(arc.length/2)];
   L.marker(mid,{{icon:L.divIcon({{html:`<div style="background:rgba(10,15,30,.88);color:#fbbf24;border:1.5px solid #fbbf24;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;">&#x2708; {distance_km} km | {duration_hrs} hrs</div>`,className:'',iconAnchor:[80,12]}}),interactive:false,zIndexOffset:500}}).addTo(map);
 """
-        info_stop = "<div class='row' style='color:#34d399;'>&#x2705; Direct non-stop</div>"
+        info_stop = "<div class='row' style='color:#34d399;'>&#x2705; Simulated Non-Stop Flight</div>"
 
     html_code = f"""<!DOCTYPE html>
 <html>
@@ -476,10 +476,10 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
 <div id="map"></div>
 <div class="info-box">
   <div class="row">&#x1F6EB; <b>{src_info["code"]}</b> &rarr; <b>{dst_info["code"]}</b></div>
-  <div class="row">&#x1F4CF; <b>{distance_km} km</b> great-circle</div>
-  <div class="row">&#x23F1; Est. <b>{duration_hrs} hrs</b></div>
+  <div class="row">&#x1F4CF; Great-Circle Distance: <b>{distance_km} km</b></div>
+  <div class="row">&#x23F1; Estimated Flight Duration: <b>{duration_hrs} hrs</b></div>
   {info_stop}
-  <div class="row" style="color:#94a3b8;font-size:11px;">&#x2708; Simulation active</div>
+  <div class="row" style="color:#94a3b8;font-size:11px;">&#x2708; Simulated route (live fares in Market tab)</div>
 </div>
 <script>
   var map=L.map("map",{{zoomControl:true,attributionControl:false}});
