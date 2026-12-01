@@ -77,7 +77,7 @@ st.markdown("""
     /* Metric Cards - prevent text truncation/hiding on browser zoom */
     [data-testid="stMetricValue"],
     [data-testid="stMetricValue"] > div {
-        font-size: clamp(1.05rem, 2.0vw, 1.75rem) !important;
+        font-size: clamp(1.35rem, 2.2vw, 1.9rem) !important;
         font-weight: 800 !important;
         color: #38bdf8 !important;
         white-space: normal !important;
@@ -407,7 +407,7 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
   L.polyline(arc,{{color:'#38bdf8',weight:8, opacity:0.22}}).addTo(map);
   L.polyline(arc,{{color:'#fbbf24',weight:3, opacity:1.0,dashArray:'12 7'}}).addTo(map);
   var mid=arc[Math.floor(arc.length/2)];
-  L.marker(mid,{{icon:L.divIcon({{html:`<div style="background:rgba(15,23,42,.96);color:#38bdf8;border:2px solid #38bdf8;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:800;white-space:nowrap;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.85);">&#x2708; {distance_km} km &bull; {duration_hrs} hrs</div>`,className:'',iconAnchor:[82,42]}}),interactive:false,zIndexOffset:600}}).addTo(map);
+  L.marker(mid,{{icon:L.divIcon({{html:`<div style="background:rgba(15,23,42,.96);color:#38bdf8;border:2px solid #38bdf8;border-radius:8px;padding:7px 14px;font-size:14px;font-weight:800;white-space:nowrap;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.85);">&#x2708; {distance_km} km &bull; {duration_hrs} hrs</div>`,className:'',iconAnchor:[90,44]}}),interactive:false,zIndexOffset:600}}).addTo(map);
 """
         info_stop = "<div class='row' style='color:#34d399;'>&#x2705; Simulated Non-Stop Flight</div>"
 
@@ -421,10 +421,10 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
   *{{box-sizing:border-box;margin:0;padding:0;}}
   body{{background:#0f172a;font-family:Segoe UI,sans-serif;}}
   #map{{width:100%;height:480px;border-radius:12px;border:2px solid #1e40af;box-shadow:0 8px 32px rgba(0,0,0,.7);}}
-  .info-box{{position:absolute;bottom:16px;left:16px;z-index:1000;background:rgba(10,15,30,.93);
-    border:1px solid #1e40af;border-radius:10px;padding:10px 14px;font-size:12px;
-    color:#f8fafc;min-width:180px;backdrop-filter:blur(8px);pointer-events:none;}}
-  .info-box b{{color:#38bdf8;}} .row{{margin:3px 0;}}
+  .info-box{{position:absolute;bottom:16px;left:16px;z-index:1000;background:rgba(10,15,30,.94);
+    border:1.5px solid #1e40af;border-radius:10px;padding:12px 16px;font-size:13.5px;
+    color:#f8fafc;min-width:220px;backdrop-filter:blur(8px);pointer-events:none;}}
+  .info-box b{{color:#38bdf8;}} .row{{margin:4px 0;}}
   .leaflet-popup-content-wrapper{{background:#1e293b!important;color:#f8fafc!important;
     border-radius:10px!important;border:1px solid #3b82f6!important;font-size:13px!important;}}
   .leaflet-popup-content{{color:#f8fafc!important;}}
