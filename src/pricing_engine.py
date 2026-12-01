@@ -22,6 +22,13 @@ CARRIERS = [
     {"name": "GO FIRST", "code": "G8", "type": "Low-Cost Carrier", "model_key": "GO_FIRST", "badge": "Ultra Budget"}
 ]
 
+# 2022-to-2026 Indian Aviation Market Calibration (ATF, UDF & post-2022 yield inflation)
+MARKET_CALIBRATION_2026 = {
+    "Economy": {"multiplier": 1.65, "floor": 3200.0},
+    "Business": {"multiplier": 1.30, "floor": 12000.0},
+}
+
+
 def load_inference_pipeline(base_dir: str):
     model_path = os.path.join(base_dir, "models", "best_model.joblib")
     if os.path.exists(model_path):
@@ -80,7 +87,9 @@ def predict_single_flight(pipeline, src_city: str, dst_city: str, airline_name: 
 
         final_price = raw_pred * taper_factor * tier_mult
 
-    final_price = max(1800.0, round(final_price, -1))
+    # Apply 2022-to-2026 market calibration so baseline aligns with current tariffs
+    cal = MARKET_CALIBRATION_2026.get(flight_class, MARKET_CALIBRATION_2026["Economy"])
+    final_price = max(cal["floor"], round(final_price * cal["multiplier"], -1))
     breakdown = get_pricing_breakdown(final_price, flight_class, route_info['src']['tier'], route_info['dst']['tier'])
 
     return {
