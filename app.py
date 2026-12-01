@@ -283,9 +283,9 @@ st.sidebar.markdown("""
 
 def format_airport_label(city_key: str) -> str:
     ap = AIRPORTS[city_key]
-    return f"{ap['name']} — {city_key} [{ap['code']}]"
+    return f"{city_key} — {ap['name']} [{ap['code']}]"
 
-# Smart airport display list sorted by city
+# Smart airport display list sorted by location (city)
 airport_options = sorted([format_airport_label(c) for c in AIRPORTS.keys()])
 label_to_city = {format_airport_label(c): c for c in AIRPORTS.keys()}
 
@@ -293,7 +293,7 @@ default_src_lbl = format_airport_label("Delhi") if "Delhi" in AIRPORTS else airp
 default_dst_lbl = format_airport_label("Mumbai") if "Mumbai" in AIRPORTS else airport_options[1]
 
 origin_selection = st.sidebar.selectbox(
-    "🛫 Origin Airport (Name — City [IATA])",
+    "🛫 Origin Airport (Location — Name [IATA])",
     airport_options,
     index=airport_options.index(default_src_lbl)
 )
@@ -303,7 +303,7 @@ dest_airport_options = [lbl for lbl in airport_options if label_to_city[lbl] != 
 dest_default_idx = dest_airport_options.index(default_dst_lbl) if default_dst_lbl in dest_airport_options else 0
 
 dest_selection = st.sidebar.selectbox(
-    "🛬 Destination Airport (Name — City [IATA])",
+    "🛬 Destination Airport (Location — Name [IATA])",
     dest_airport_options,
     index=dest_default_idx
 )
