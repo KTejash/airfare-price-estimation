@@ -407,7 +407,7 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
   L.polyline(arc,{{color:'#38bdf8',weight:8, opacity:0.22}}).addTo(map);
   L.polyline(arc,{{color:'#fbbf24',weight:3, opacity:1.0,dashArray:'12 7'}}).addTo(map);
   var mid=arc[Math.floor(arc.length/2)];
-  L.marker(mid,{{icon:L.divIcon({{html:`<div style="background:rgba(10,15,30,.88);color:#fbbf24;border:1.5px solid #fbbf24;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;">&#x2708; {distance_km} km | {duration_hrs} hrs</div>`,className:'',iconAnchor:[80,12]}}),interactive:false,zIndexOffset:500}}).addTo(map);
+  L.marker(mid,{{icon:L.divIcon({{html:`<div style="background:rgba(10,15,30,.94);color:#fbbf24;border:1.5px solid #fbbf24;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.6);">&#x2708; {distance_km} km | {duration_hrs} hrs</div>`,className:'',iconAnchor:[70,34]}}),interactive:false,zIndexOffset:500}}).addTo(map);
 """
         info_stop = "<div class='row' style='color:#34d399;'>&#x2705; Simulated Non-Stop Flight</div>"
 
@@ -455,8 +455,17 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
   gSat.addTo(map);
   L.control.layers({{"&#x1F6F0; Satellite":gSat,"&#x1F5FA; Streets":gStr,"&#x26F0; Terrain":gTer}},null,{{position:"topright",collapsed:false}}).addTo(map);
 
-  // fitBounds with maxZoom:8 prevents zooming in too close on short routes
-  map.fitBounds([[{min_lat:.4f},{min_lon:.4f}],[{max_lat:.4f},{max_lon:.4f}]],{{padding:[55,55],maxZoom:8}});
+  // fitBounds with maxZoom:8 prevents zooming in too close on short routes;
+  // invalidateSize + delayed refit ensures proper centering inside Streamlit tabs
+  var routeBounds = [[{min_lat:.4f},{min_lon:.4f}],[{max_lat:.4f},{max_lon:.4f}]];
+  function refitMap(){{
+    map.invalidateSize();
+    map.fitBounds(routeBounds, {{padding:[55,55], maxZoom:8}});
+  }}
+  refitMap();
+  setTimeout(refitMap, 250);
+  setTimeout(refitMap, 700);
+  window.addEventListener('resize', refitMap);
 
   function arcPath(p1,p2,n,c){{
     var pts=[],dLat=p2[0]-p1[0],dLon=p2[1]-p1[1],dist=Math.sqrt(dLat*dLat+dLon*dLon);
