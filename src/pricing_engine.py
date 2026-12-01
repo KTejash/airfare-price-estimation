@@ -71,6 +71,8 @@ def predict_single_flight(pipeline, src_city: str, dst_city: str, airline_name: 
         taper_factor = dist_ratio ** 0.42
 
         tier_mult = 1.0
+        if route_info.get('is_international'):
+            tier_mult += 0.35
         if route_info['src']['tier'] in ['Tier-2', 'Tier-3']:
             tier_mult += 0.05
         if route_info['dst']['tier'] in ['Tier-2', 'Tier-3']:

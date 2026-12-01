@@ -1,6 +1,6 @@
 """
-Comprehensive Indian Airports Database & Geodesic Navigation Engine.
-Covers 50+ commercial airports across all Indian States and Union Territories.
+Comprehensive Indian & International Airports Database & Geodesic Navigation Engine.
+Covers 50+ commercial airports across India and 25+ major international hubs.
 Includes IATA codes, coordinates, airport tiers, and Haversine distance calculators.
 """
 
@@ -209,6 +209,114 @@ AIRPORTS = {
     "Port Blair": {
         "code": "IXZ", "name": "Veer Savarkar International Airport",
         "state": "Andaman & Nicobar", "tier": "Tier-2", "lat": 11.6410, "lon": 92.7297, "nearest_hub": "Chennai"
+    },
+
+    # International Hubs — Middle East & South Asia
+    "Dubai": {
+        "code": "DXB", "name": "Dubai International Airport",
+        "state": "United Arab Emirates", "tier": "International", "lat": 25.2532, "lon": 55.3657, "nearest_hub": "Mumbai"
+    },
+    "Abu Dhabi": {
+        "code": "AUH", "name": "Zayed International Airport",
+        "state": "United Arab Emirates", "tier": "International", "lat": 24.4330, "lon": 54.6511, "nearest_hub": "Mumbai"
+    },
+    "Doha": {
+        "code": "DOH", "name": "Hamad International Airport",
+        "state": "Qatar", "tier": "International", "lat": 25.2731, "lon": 51.6081, "nearest_hub": "Mumbai"
+    },
+    "Riyadh": {
+        "code": "RUH", "name": "King Khalid International Airport",
+        "state": "Saudi Arabia", "tier": "International", "lat": 24.9576, "lon": 46.6988, "nearest_hub": "Mumbai"
+    },
+    "Muscat": {
+        "code": "MCT", "name": "Muscat International Airport",
+        "state": "Oman", "tier": "International", "lat": 23.5933, "lon": 58.2844, "nearest_hub": "Mumbai"
+    },
+    "Kathmandu": {
+        "code": "KTM", "name": "Tribhuvan International Airport",
+        "state": "Nepal", "tier": "International", "lat": 27.6966, "lon": 85.3591, "nearest_hub": "Delhi"
+    },
+    "Colombo": {
+        "code": "CMB", "name": "Bandaranaike International Airport",
+        "state": "Sri Lanka", "tier": "International", "lat": 7.1808, "lon": 79.8841, "nearest_hub": "Chennai"
+    },
+    "Dhaka": {
+        "code": "DAC", "name": "Hazrat Shahjalal International Airport",
+        "state": "Bangladesh", "tier": "International", "lat": 23.8433, "lon": 90.3978, "nearest_hub": "Kolkata"
+    },
+    "Male": {
+        "code": "MLE", "name": "Velana International Airport",
+        "state": "Maldives", "tier": "International", "lat": 4.1918, "lon": 73.5291, "nearest_hub": "Bangalore"
+    },
+
+    # International Hubs — Southeast & East Asia
+    "Singapore": {
+        "code": "SIN", "name": "Singapore Changi Airport",
+        "state": "Singapore", "tier": "International", "lat": 1.3644, "lon": 103.9915, "nearest_hub": "Chennai"
+    },
+    "Bangkok": {
+        "code": "BKK", "name": "Suvarnabhumi Airport",
+        "state": "Thailand", "tier": "International", "lat": 13.6900, "lon": 100.7501, "nearest_hub": "Kolkata"
+    },
+    "Kuala Lumpur": {
+        "code": "KUL", "name": "Kuala Lumpur International Airport",
+        "state": "Malaysia", "tier": "International", "lat": 2.7456, "lon": 101.7072, "nearest_hub": "Chennai"
+    },
+    "Hong Kong": {
+        "code": "HKG", "name": "Hong Kong International Airport",
+        "state": "Hong Kong", "tier": "International", "lat": 22.3080, "lon": 113.9185, "nearest_hub": "Kolkata"
+    },
+    "Tokyo": {
+        "code": "HND", "name": "Haneda Airport",
+        "state": "Japan", "tier": "International", "lat": 35.5494, "lon": 139.7798, "nearest_hub": "Delhi"
+    },
+    "Seoul": {
+        "code": "ICN", "name": "Incheon International Airport",
+        "state": "South Korea", "tier": "International", "lat": 37.4602, "lon": 126.4407, "nearest_hub": "Delhi"
+    },
+
+    # International Hubs — Europe
+    "London": {
+        "code": "LHR", "name": "Heathrow Airport",
+        "state": "United Kingdom", "tier": "International", "lat": 51.4700, "lon": -0.4543, "nearest_hub": "Delhi"
+    },
+    "Paris": {
+        "code": "CDG", "name": "Charles de Gaulle Airport",
+        "state": "France", "tier": "International", "lat": 49.0097, "lon": 2.5479, "nearest_hub": "Delhi"
+    },
+    "Frankfurt": {
+        "code": "FRA", "name": "Frankfurt Airport",
+        "state": "Germany", "tier": "International", "lat": 50.0379, "lon": 8.5622, "nearest_hub": "Delhi"
+    },
+    "Amsterdam": {
+        "code": "AMS", "name": "Amsterdam Airport Schiphol",
+        "state": "Netherlands", "tier": "International", "lat": 52.3105, "lon": 4.7683, "nearest_hub": "Delhi"
+    },
+    "Zurich": {
+        "code": "ZRH", "name": "Zurich Airport",
+        "state": "Switzerland", "tier": "International", "lat": 47.4647, "lon": 8.5492, "nearest_hub": "Delhi"
+    },
+
+    # International Hubs — North America & Oceania
+    "New York": {
+        "code": "JFK", "name": "John F. Kennedy International Airport",
+        "state": "United States", "tier": "International", "lat": 40.6413, "lon": -73.7781, "nearest_hub": "Delhi"
+    },
+    "San Francisco": {
+        "code": "SFO", "name": "San Francisco International Airport",
+        "state": "United States", "tier": "International", "lat": 37.6213, "lon": -122.3790, "nearest_hub": "Delhi"
+    },
+    "Toronto": {
+        "code": "YYZ", "name": "Toronto Pearson International Airport",
+        "state": "Canada", "tier": "International", "lat": 43.6777, "lon": -79.6248, "nearest_hub": "Delhi"
+    },
+    "Sydney": {
+        "code": "SYD", "name": "Sydney Kingsford Smith Airport",
+        "state": "Australia", "tier": "International", "lat": -33.9399, "lon": 151.1753, "nearest_hub": "Bangalore"
+    },
+    "Melbourne": {
+        "code": "MEL", "name": "Melbourne Airport",
+        "state": "Australia", "tier": "International", "lat": -37.6690, "lon": 144.8410, "nearest_hub": "Bangalore"
     }
 }
 
@@ -227,7 +335,7 @@ def haversine_distance_km(lat1: float, lon1: float, lat2: float, lon2: float) ->
 
 def get_route_details(src_city: str, dst_city: str):
     """
-    Computes distance, bearing, estimated duration, and routing metadata between any two Indian cities.
+    Computes distance, bearing, estimated duration, and routing metadata between any two domestic or international cities.
     """
     src = AIRPORTS.get(src_city)
     dst = AIRPORTS.get(dst_city)
@@ -236,10 +344,11 @@ def get_route_details(src_city: str, dst_city: str):
         return None
 
     distance_km = haversine_distance_km(src['lat'], src['lon'], dst['lat'], dst['lon'])
+    is_international = (src.get('tier') == 'International' or dst.get('tier') == 'International')
 
-    # Determine flight characteristics based on distance
-    # Typical passenger jet: ~650 km/h block speed + 25-30 min taxi/climb/approach
-    est_duration_hours = max(0.9, round((distance_km / 650.0) + 0.45, 1))
+    # Widebody jets cruise faster (~820 km/h) on long-haul routes vs ~650 km/h domestic
+    cruise_speed = 820.0 if (is_international and distance_km > 3000) else 650.0
+    est_duration_hours = max(0.9, round((distance_km / cruise_speed) + 0.45, 1))
 
     # Recommended stops
     is_both_metros = (src_city in METRO_HUBS and dst_city in METRO_HUBS)
@@ -248,8 +357,14 @@ def get_route_details(src_city: str, dst_city: str):
         proxy_src = src_city
         proxy_dst = dst_city
     else:
-        # If long distance or small tiers, 1 stop via hub is common
-        if distance_km > 1200 or src['tier'] == 'Tier-3' or dst['tier'] == 'Tier-3':
+        if is_international:
+            # Direct if both are major hubs/international within 9500 km, else 1-stop
+            if (src_city in METRO_HUBS or src['tier'] == 'International') and (dst_city in METRO_HUBS or dst['tier'] == 'International') and distance_km <= 9500:
+                rec_stops = "zero"
+            else:
+                rec_stops = "one"
+                est_duration_hours = round(est_duration_hours + 2.2, 1)
+        elif distance_km > 1200 or src['tier'] == 'Tier-3' or dst['tier'] == 'Tier-3':
             rec_stops = "one"
             est_duration_hours = round(est_duration_hours + 1.8, 1) # add layover time
         else:
@@ -283,7 +398,8 @@ def get_route_details(src_city: str, dst_city: str):
         "proxy_dst": proxy_dst,
         "bearing": round(bearing, 1),
         "co2_kg": co2_kg,
-        "is_direct_dataset_route": is_both_metros
+        "is_direct_dataset_route": is_both_metros,
+        "is_international": is_international
     }
 
 def get_pricing_breakdown(total_fare: float, flight_class: str, src_tier: str, dst_tier: str):
@@ -301,8 +417,8 @@ def get_pricing_breakdown(total_fare: float, flight_class: str, src_tier: str, d
     gst_amount = total_fare - subtotal
 
     # Airport fees based on airport tiers
-    udf_origin = 450 if src_tier == "Metro" else 250
-    udf_dest = 450 if dst_tier == "Metro" else 250
+    udf_origin = 1150 if src_tier == "International" else (450 if src_tier == "Metro" else 250)
+    udf_dest = 1150 if dst_tier == "International" else (450 if dst_tier == "Metro" else 250)
     asf_fee = 236 # Standard DGCA aviation security fee in India
 
     airport_fees = udf_origin + udf_dest + asf_fee
