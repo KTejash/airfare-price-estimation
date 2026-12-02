@@ -47,39 +47,48 @@ MODELS_DIR = os.path.join(BASE_DIR, "models")
 PLOTS_DIR = os.path.join(BASE_DIR, "plots")
 DATA_PATH = os.path.join(BASE_DIR, "data", "Clean_Dataset.csv")
 
-# ----------------- MEDIUM-DARK AVIATION THEME CSS -----------------
+# ----------------- FUTURISTIC DEEP-SPACE CYBER-AVIATION THEME CSS -----------------
 st.markdown("""
 <style>
-    /* Global medium-dark palette */
+    /* Futuristic Deep-Space Canvas with Ambient Cyan/Violet Flares */
     .stApp {
-        background-color: #111827;
-        color: #f1f5f9;
+        background: radial-gradient(circle at 12% 15%, rgba(14, 165, 233, 0.12) 0%, transparent 45%),
+                    radial-gradient(circle at 88% 85%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+                    radial-gradient(circle at 50% 50%, #050813 0%, #02050e 100%) !important;
+        background-attachment: fixed !important;
+        color: #f1f5f9 !important;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
     }
 
-    /* Typography */
+    /* Titanium Headings with Ambient Neon Glow */
     h1, h2, h3, h4, h5 {
         color: #f8fafc !important;
-        font-weight: 700 !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.3px !important;
+        text-shadow: 0 2px 14px rgba(56, 189, 248, 0.18) !important;
     }
     p, li, span, label {
         color: #cbd5e1 !important;
     }
 
-    /* Sidebar */
+    /* Futuristic Frosted Obsidian Sidebar */
     section[data-testid="stSidebar"] {
-        background-color: #0f172a !important;
-        border-right: 1px solid #1e3a5f;
+        background: linear-gradient(180deg, #030712 0%, #080e1d 50%, #030712 100%) !important;
+        border-right: 1px solid rgba(56, 189, 248, 0.22) !important;
+        box-shadow: 6px 0 32px rgba(0, 0, 0, 0.7) !important;
     }
     section[data-testid="stSidebar"] * {
         color: #e2e8f0 !important;
     }
 
-    /* Metric Cards - prevent text truncation/hiding on browser zoom */
+    /* Cyber Metric Cards - prevent text truncation/hiding on browser zoom */
     [data-testid="stMetricValue"],
     [data-testid="stMetricValue"] > div {
         font-size: clamp(1.35rem, 2.2vw, 1.9rem) !important;
-        font-weight: 800 !important;
-        color: #38bdf8 !important;
+        font-weight: 900 !important;
+        color: #00f0ff !important;
+        text-shadow: 0 0 16px rgba(0, 240, 255, 0.45) !important;
+        letter-spacing: -0.5px !important;
         white-space: normal !important;
         overflow: visible !important;
         text-overflow: unset !important;
@@ -90,8 +99,9 @@ st.markdown("""
     [data-testid="stMetricLabel"] > div,
     [data-testid="stMetricLabel"] p {
         font-size: clamp(0.75rem, 1.05vw, 0.92rem) !important;
-        font-weight: 600 !important;
+        font-weight: 700 !important;
         color: #94a3b8 !important;
+        letter-spacing: 0.4px !important;
         white-space: normal !important;
         overflow: visible !important;
         text-overflow: unset !important;
@@ -101,7 +111,8 @@ st.markdown("""
     [data-testid="stMetricDelta"],
     [data-testid="stMetricDelta"] > div {
         color: #34d399 !important;
-        font-size: clamp(0.72rem, 0.95vw, 0.85rem) !important;
+        font-size: clamp(0.72rem, 0.95vw, 0.88rem) !important;
+        font-weight: 700 !important;
         white-space: normal !important;
         overflow: visible !important;
         text-overflow: unset !important;
@@ -112,93 +123,124 @@ st.markdown("""
         overflow: visible !important;
     }
 
-    /* Container borders */
+    /* Futuristic Glassmorphism Card Containers */
     [data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: #1e293b !important;
-        border: 1px solid #334155 !important;
-        border-radius: 12px !important;
-        padding: 12px !important;
+        background: rgba(11, 19, 38, 0.75) !important;
+        backdrop-filter: blur(14px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+        border: 1px solid rgba(56, 189, 248, 0.22) !important;
+        border-radius: 14px !important;
+        padding: 14px !important;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.06) !important;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
         overflow: visible !important;
     }
+    [data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+        border-color: rgba(56, 189, 248, 0.45) !important;
+        box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.2) !important;
+    }
 
-    /* Tabs - wrap on zoom instead of hiding behind scroll arrow */
+    /* Cyber Navigation Tabs - wrap on zoom instead of hiding behind scroll arrow */
     div[data-baseweb="tab-list"] {
         flex-wrap: wrap !important;
         gap: 4px !important;
     }
     button[data-baseweb="tab"] {
         font-size: 0.95rem !important;
-        font-weight: 600 !important;
-        color: #64748b !important;
-        padding: 10px 14px !important;
+        font-weight: 700 !important;
+        color: #94a3b8 !important;
+        padding: 10px 18px !important;
+        transition: all 0.2s ease !important;
         white-space: normal !important;
     }
-    button[data-baseweb="tab"][aria-selected="true"] {
+    button[data-baseweb="tab"]:hover {
         color: #38bdf8 !important;
-        border-bottom: 2px solid #38bdf8 !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #00f0ff !important;
+        border-bottom: 2.5px solid #00f0ff !important;
+        text-shadow: 0 0 14px rgba(0, 240, 255, 0.6) !important;
     }
 
-    /* Primary buttons */
+    /* Electric Neon Action Buttons */
     div.stButton > button[kind="primary"] {
-        background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%) !important;
+        background: linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #7c3aed 100%) !important;
         color: #ffffff !important;
         font-size: 1.05rem !important;
-        font-weight: 700 !important;
-        border-radius: 8px !important;
-        border: none !important;
-        padding: 0.65rem 1.4rem !important;
-        box-shadow: 0 4px 14px rgba(14,165,233,0.4);
-        transition: all 0.2s ease;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        padding: 0.7rem 1.5rem !important;
+        box-shadow: 0 4px 20px rgba(79, 70, 229, 0.5), 0 0 14px rgba(2, 132, 199, 0.4) !important;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
     div.stButton > button[kind="primary"]:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 6px 20px rgba(14,165,233,0.55);
+        transform: translateY(-2px) scale(1.01) !important;
+        box-shadow: 0 8px 30px rgba(79, 70, 229, 0.75), 0 0 22px rgba(56, 189, 248, 0.65) !important;
     }
 
-    /* Secondary buttons */
+    /* Secondary Glass Buttons */
     div.stButton > button:not([kind="primary"]) {
-        background: #1e293b !important;
-        color: #94a3b8 !important;
-        border: 1px solid #334155 !important;
-        border-radius: 8px !important;
+        background: rgba(15, 23, 42, 0.8) !important;
+        color: #cbd5e1 !important;
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        border-radius: 9px !important;
+        transition: all 0.2s ease !important;
     }
-
-    /* Download button */
-    div.stDownloadButton > button {
-        background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    div.stButton > button:not([kind="primary"]):hover {
+        border-color: #38bdf8 !important;
         color: #ffffff !important;
-        font-weight: 700 !important;
-        border-radius: 8px !important;
-        border: none !important;
-        font-size: 1rem !important;
-        box-shadow: 0 4px 12px rgba(5,150,105,0.4);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.3) !important;
     }
 
-    /* DataFrame table */
+    /* Download Executive PDF Button */
+    div.stDownloadButton > button {
+        background: linear-gradient(135deg, #059669 0%, #0d9488 50%, #0284c7 100%) !important;
+        color: #ffffff !important;
+        font-weight: 800 !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        font-size: 1.02rem !important;
+        box-shadow: 0 4px 20px rgba(13, 148, 136, 0.45) !important;
+        transition: all 0.25s ease !important;
+    }
+    div.stDownloadButton > button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 28px rgba(13, 148, 136, 0.7), 0 0 16px rgba(56, 189, 248, 0.5) !important;
+    }
+
+    /* Cyber Table View */
     [data-testid="stDataFrame"] {
-        border: 1px solid #334155 !important;
-        border-radius: 8px !important;
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        border-radius: 10px !important;
+        background: rgba(11, 19, 38, 0.6) !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
     }
 
-    /* Progress bars */
-    div[data-testid="stProgressBar"] > div {
-        border-radius: 6px !important;
+    /* Neon Dividers */
+    hr {
+        border-color: rgba(56, 189, 248, 0.2) !important;
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.12) !important;
     }
 
-    /* Dividers */
-    hr { border-color: #1e3a5f !important; }
-
-    /* Caption text */
+    /* Captions */
     .stCaption, small {
-        color: #64748b !important;
-        font-size: 0.82rem !important;
+        color: #94a3b8 !important;
+        font-size: 0.84rem !important;
     }
 
-    /* Input widgets */
+    /* Input Widgets with Dark Glass Fill */
     div[data-testid="stSelectbox"] > div > div,
     div[data-testid="stRadio"] {
-        background-color: #1e293b !important;
-        border-radius: 8px !important;
+        background-color: rgba(15, 23, 42, 0.85) !important;
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        border-radius: 10px !important;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+    }
+    div[data-testid="stSelectbox"] > div > div:hover {
+        border-color: rgba(56, 189, 248, 0.55) !important;
+        box-shadow: 0 0 10px rgba(56, 189, 248, 0.25) !important;
     }
     div[data-testid="stSelectbox"] [data-baseweb="select"] > div {
         height: auto !important;
@@ -242,39 +284,22 @@ if "has_calculated" not in st.session_state:
     st.session_state.has_calculated = False
 
 # ----------------- HEADER -----------------
-col_hdr1, col_hdr2 = st.columns([3.8, 1.4])
-with col_hdr1:
-    st.title("✈️ Airfare Component Price Estimation & Yield Engine")
-    st.markdown(
-        "<span style='color:#64748b; font-size:13px;'>"
-        "Smart India Hackathon (SIH 2026 — SIH26056) • Course: Supervised Learning (INT395)"
-        "</span>",
-        unsafe_allow_html=True
-    )
-
-with col_hdr2:
-    st.markdown("""
-    <div style="background:#1e293b; border:1px solid #0ea5e9; border-radius:10px;
-                padding:12px 16px; text-align:center;">
-        <div style="color:#38bdf8; font-weight:800; font-size:12px; letter-spacing:1px;">
-            🏛️ SIH 2026 REFERENCE
-        </div>
-        <div style="color:#f8fafc; font-weight:700; font-size:14px; margin-top:4px;">
-            SIH26056
-        </div>
-        <div style="color:#34d399; font-weight:600; font-size:12px;">
-            97.43% R² Accuracy
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+st.title("✈ Airfare Component Price Estimation & Yield Engine")
+st.markdown(
+    "<span style='color:#64748b; font-size:13px;'>"
+    "Smart India Hackathon (SIH 2026 — SIH26056) • Course: Supervised Learning (INT395)"
+    "</span>",
+    unsafe_allow_html=True
+)
 
 st.markdown("---")
 
 # ----------------- SIDEBAR -----------------
 st.sidebar.markdown("""
-<div style="background:linear-gradient(135deg,#0ea5e9,#2563eb);
-            border-radius:10px; padding:12px 14px; margin-bottom:12px; text-align:center;">
-    <div style="color:#fff; font-weight:800; font-size:15px;">🛫 Flight Configurator</div>
+<div style="background:linear-gradient(135deg,#0284c7 0%,#4338ca 100%);
+            border:1px solid rgba(56,189,248,0.35); box-shadow:0 4px 20px rgba(2,132,199,0.35);
+            border-radius:12px; padding:12px 14px; margin-bottom:12px; text-align:center;">
+    <div style="color:#fff; font-weight:800; font-size:15px;">✈ Flight Configurator</div>
     <div style="color:#bae6fd; font-size:11px; margin-top:3px;">
         Set route, class & booking window
     </div>
@@ -311,14 +336,14 @@ dest_city = label_to_city[dest_selection]
 
 flight_class = st.sidebar.radio("💺 Cabin Class", ["Economy", "Business"], horizontal=True)
 carrier_names = ["All Airlines (Compare All)"] + [c["name"] for c in CARRIERS]
-selected_airline = st.sidebar.selectbox("✈️ Preferred Carrier", carrier_names, index=0)
+selected_airline = st.sidebar.selectbox("✈ Preferred Carrier", carrier_names, index=0)
 is_compare_all = (selected_airline == "All Airlines (Compare All)")
 
 col_s1, col_s2 = st.sidebar.columns(2)
 with col_s1:
-    dep_time = st.selectbox("🕗 Departure", ["Early_Morning", "Morning", "Afternoon", "Evening", "Night", "Late_Night"], index=1)
+    dep_time = st.selectbox("🛫 Departure", ["Early_Morning", "Morning", "Afternoon", "Evening", "Night", "Late_Night"], index=1)
 with col_s2:
-    arr_time = st.selectbox("🕖 Arrival", ["Early_Morning", "Morning", "Afternoon", "Evening", "Night", "Late_Night"], index=3)
+    arr_time = st.selectbox("🛬 Arrival", ["Early_Morning", "Morning", "Afternoon", "Evening", "Night", "Late_Night"], index=3)
 
 days_left = st.sidebar.slider("📅 Days Before Departure", min_value=1, max_value=50, value=24)
 
@@ -329,8 +354,8 @@ st.sidebar.markdown("---")
 st.sidebar.markdown(f"""
 <div style="background:#1e293b; border-radius:8px; padding:10px 12px; border-left:3px solid #0ea5e9;">
     <div style="color:#38bdf8; font-weight:700; font-size:12px; margin-bottom:6px;">📡 ROUTE TELEMETRY</div>
-    <div style="color:#e2e8f0; font-size:13px; margin-bottom:3px;">✈️ Distance: <b>{route_info['distance_km']} km</b> ({route_info['distance_miles']} mi)</div>
-    <div style="color:#e2e8f0; font-size:13px; margin-bottom:3px;">⏱️ Duration: <b>{route_info['est_duration']} hrs</b></div>
+    <div style="color:#e2e8f0; font-size:13px; margin-bottom:3px;">✈ Distance: <b>{route_info['distance_km']} km</b> ({route_info['distance_miles']} mi)</div>
+    <div style="color:#e2e8f0; font-size:13px; margin-bottom:3px;">⏱ Duration: <b>{route_info['est_duration']} hrs</b></div>
     <div style="color:#34d399; font-size:12px;">🌱 CO₂: ~{route_info['co2_kg']} kg/passenger</div>
 </div>
 """, unsafe_allow_html=True)
@@ -373,14 +398,14 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
         sname = s.get("name", "Connecting Hub")
         stier = s.get("tier", "Hub")
         stop_js = f"""
-  // 1-STOP FLIGHT: two arcs
-  var arc1 = arcPath([{lat1},{lon1}],[{slat},{slon}],60,0.18);
-  var arc2 = arcPath([{slat},{slon}],[{lat2},{lon2}],60,0.18);
-  var arc  = arc1.concat(arc2);
-  [arc1,arc2].forEach(function(a){{
-    L.polyline(a,{{color:'#38bdf8',weight:16,opacity:0.07}}).addTo(map);
-    L.polyline(a,{{color:'#38bdf8',weight:7, opacity:0.20}}).addTo(map);
-    L.polyline(a,{{color:'#fbbf24',weight:2.5,opacity:1.0,dashArray:'10 6'}}).addTo(map);
+  // 1-STOP FLIGHT: linear flight corridors via layover hub
+  var leg1 = linearPath([{lat1},{lon1}],[{slat},{slon}],60);
+  var leg2 = linearPath([{slat},{slon}],[{lat2},{lon2}],60);
+  var arc  = leg1.concat(leg2);
+  [leg1,leg2].forEach(function(leg){{
+    L.polyline(leg,{{color:'#38bdf8',weight:14,opacity:0.08}}).addTo(map);
+    L.polyline(leg,{{color:'#38bdf8',weight:6, opacity:0.25}}).addTo(map);
+    L.polyline(leg,{{color:'#fbbf24',weight:2.5,opacity:1.0,dashArray:'10 6'}}).addTo(map);
   }});
   var stopH=`<div style="position:relative;width:36px;height:36px;">
     <div class="pulse-ring" style="background:#f59e0b;opacity:0.5;animation-delay:.2s;"></div>
@@ -394,20 +419,30 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
       <b>{sname}</b><br>IATA:<b>{scode}</b> | {stier}<br>
       <span style="color:#94a3b8;">approx 1.5-2 hr layover</span>`);
   ['Leg 1','Leg 2'].forEach(function(lbl,i){{
-    var midPt=i===0?arc1[Math.floor(arc1.length/2)]:arc2[Math.floor(arc2.length/2)];
-    L.marker(midPt,{{icon:L.divIcon({{html:`<div style="background:rgba(10,15,30,.9);color:#fbbf24;border:1.5px solid #fbbf24;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;">` + lbl + `</div>`,className:'',iconAnchor:[32,12]}}),interactive:false,zIndexOffset:400}}).addTo(map);
+    var midPt=i===0?leg1[Math.floor(leg1.length/2)]:leg2[Math.floor(leg2.length/2)];
+    var legHtml = `<div class="flight-dist-pill" style="border-color:#fbbf24;box-shadow:0 4px 18px rgba(0,0,0,0.85),0 0 14px rgba(251,191,36,0.6);">` +
+      `<span class="ico">&#x2708;</span>` +
+      `<span class="dst" style="color:#fbbf24;">` + lbl + `</span>` +
+    `</div>`;
+    L.marker(midPt,{{icon:L.divIcon({{html:legHtml,className:'',iconSize:[0,0],iconAnchor:[0,0]}}),interactive:false,zIndexOffset:450}}).addTo(map);
   }});
 """
         info_stop = f"<div class='row' style='color:#f59e0b;'>&#x1F504; Simulated Stopover: <b>{scode}</b></div>"
     else:
         stop_js = f"""
-  // DIRECT FLIGHT: single arc
-  var arc = arcPath([{lat1},{lon1}],[{lat2},{lon2}],100,0.20);
-  L.polyline(arc,{{color:'#38bdf8',weight:18,opacity:0.08}}).addTo(map);
-  L.polyline(arc,{{color:'#38bdf8',weight:8, opacity:0.22}}).addTo(map);
+  // DIRECT FLIGHT: straight linear route from source to destination
+  var arc = linearPath([{lat1},{lon1}],[{lat2},{lon2}],100);
+  L.polyline(arc,{{color:'#38bdf8',weight:16,opacity:0.08}}).addTo(map);
+  L.polyline(arc,{{color:'#38bdf8',weight:7, opacity:0.25}}).addTo(map);
   L.polyline(arc,{{color:'#fbbf24',weight:3, opacity:1.0,dashArray:'12 7'}}).addTo(map);
   var mid=arc[Math.floor(arc.length/2)];
-  L.marker(mid,{{icon:L.divIcon({{html:`<div style="background:rgba(15,23,42,.96);color:#38bdf8;border:2px solid #38bdf8;border-radius:8px;padding:7px 14px;font-size:14px;font-weight:800;white-space:nowrap;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.85);">&#x2708; {distance_km} km &bull; {duration_hrs} hrs</div>`,className:'',iconAnchor:[90,44]}}),interactive:false,zIndexOffset:600}}).addTo(map);
+  var distBadgeHtml = `<div class="flight-dist-pill">` +
+    `<span class="ico">&#x2708;</span>` +
+    `<span class="dst">{distance_km} km</span>` +
+    `<span class="sep">&bull;</span>` +
+    `<span class="dur">{duration_hrs} hrs</span>` +
+  `</div>`;
+  L.marker(mid,{{icon:L.divIcon({{html:distBadgeHtml,className:'',iconSize:[0,0],iconAnchor:[0,0]}}),interactive:false,zIndexOffset:650}}).addTo(map);
 """
         info_stop = "<div class='row' style='color:#34d399;'>&#x2705; Simulated Non-Stop Flight</div>"
 
@@ -421,9 +456,20 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
   *{{box-sizing:border-box;margin:0;padding:0;}}
   body{{background:#0f172a;font-family:Segoe UI,sans-serif;}}
   #map{{width:100%;height:480px;border-radius:12px;border:2px solid #1e40af;box-shadow:0 8px 32px rgba(0,0,0,.7);}}
-  .info-box{{position:absolute;bottom:16px;left:16px;z-index:1000;background:rgba(10,15,30,.94);
-    border:1.5px solid #1e40af;border-radius:10px;padding:12px 16px;font-size:13.5px;
-    color:#f8fafc;min-width:220px;backdrop-filter:blur(8px);pointer-events:none;}}
+  .info-box{{position:absolute;bottom:18px;left:18px;z-index:1000;background:rgba(10,15,30,.95);
+    border:1.5px solid #38bdf8;border-radius:12px;padding:12px 16px;font-size:13.5px;
+    color:#f8fafc;min-width:220px;backdrop-filter:blur(10px);
+    box-shadow:0 8px 24px rgba(0,0,0,.8),0 0 12px rgba(56,189,248,.3);pointer-events:none;}}
+  .flight-dist-pill{{background:linear-gradient(135deg,rgba(15,23,42,.96) 0%,rgba(30,58,138,.94) 100%)!important;
+    border:2.5px solid #38bdf8!important;border-radius:30px!important;padding:7px 18px!important;
+    box-shadow:0 4px 22px rgba(0,0,0,.9),0 0 18px rgba(56,189,248,.75)!important;color:#fff!important;
+    white-space:nowrap!important;pointer-events:none!important;display:inline-flex!important;
+    align-items:center!important;gap:9px!important;transform:translate(-50%,-50%)!important;
+    font-family:'Segoe UI',system-ui,sans-serif!important;}}
+  .flight-dist-pill .ico{{font-size:17px;color:#fbbf24;filter:drop-shadow(0 0 5px #f59e0b);}}
+  .flight-dist-pill .dst{{color:#ffffff;font-weight:900;font-size:15px;letter-spacing:0.4px;}}
+  .flight-dist-pill .sep{{color:#64748b;font-weight:400;font-size:13px;}}
+  .flight-dist-pill .dur{{color:#38bdf8;font-weight:900;font-size:15px;letter-spacing:0.4px;}}
   .info-box b{{color:#38bdf8;}} .row{{margin:4px 0;}}
   .leaflet-popup-content-wrapper{{background:#1e293b!important;color:#f8fafc!important;
     border-radius:10px!important;border:1px solid #3b82f6!important;font-size:13px!important;}}
@@ -435,7 +481,6 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
   .leaflet-bar a:hover{{background:#1e3a5f!important;}}
   @keyframes pulseRing{{0%{{transform:scale(.6);opacity:.9;}}70%{{transform:scale(2);opacity:0;}}100%{{transform:scale(2);opacity:0;}}}}
   .pulse-ring{{border-radius:50%;animation:pulseRing 2s ease-out infinite;position:absolute;top:0;left:0;right:0;bottom:0;}}
-  @keyframes planeFly{{0%{{filter:drop-shadow(0 0 5px #fbbf24);}}50%{{filter:drop-shadow(0 0 14px #fbbf24) drop-shadow(0 0 7px #f59e0b);}}100%{{filter:drop-shadow(0 0 5px #fbbf24);}}}}
 </style>
 </head>
 <body>
@@ -477,10 +522,21 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
     }}, {{threshold: 0.05}}).observe(mapEl);
   }}
 
-  function arcPath(p1,p2,n,c){{
-    var pts=[],dLat=p2[0]-p1[0],dLon=p2[1]-p1[1],dist=Math.sqrt(dLat*dLat+dLon*dLon);
-    for(var i=0;i<=n;i++){{var t=i/n,lt=p1[0]+dLat*t,ln=p1[1]+dLon*t,off=Math.sin(t*Math.PI)*dist*c;
-      pts.push([lt+(-dLon/dist)*off,ln+(dLat/dist)*off]);}}return pts;
+  // Linear flight interpolation from p1 to p2 for realistic straight airways
+  function linearPath(p1,p2,n){{
+    var pts=[],dLat=p2[0]-p1[0],dLon=p2[1]-p1[1];
+    for(var i=0;i<=n;i++){{
+      var t=i/n;
+      pts.push([p1[0]+dLat*t, p1[1]+dLon*t]);
+    }}
+    return pts;
+  }}
+
+  // Calculate compass heading (bearing in degrees) from p1 to p2
+  function getHeading(p1,p2){{
+    var dLat=p2[0]-p1[0];
+    var dLon=(p2[1]-p1[1])*Math.cos(((p1[0]+p2[0])/2)*Math.PI/180);
+    return (Math.atan2(dLon,dLat)*180/Math.PI+360)%360;
   }}
 
   {stop_js}
@@ -509,13 +565,25 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
       <b>{dst_info["name"]}</b><br>IATA:<b>{dst_info["code"]}</b> Tier:{dst_info["tier"]}<br>
       <span style="color:#94a3b8;">{lat2:.4f}N {lon2:.4f}E</span>`);
 
-  // Animated plane
+  // Animated airplane following linear flight path with dynamic heading orientation
+  var initHeading=arc.length>1?getHeading(arc[0],arc[1]):0;
+  var planeHtml=`<div id="sim-plane" style="width:32px;height:32px;transform:rotate(`+initHeading.toFixed(1)+`deg);transform-origin:center center;transition:transform .12s linear;"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fbbf24" style="filter:drop-shadow(0 0 6px #fbbf24) drop-shadow(0 0 12px #f59e0b);display:block;"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>`;
   var planeMkr=L.marker(arc[0],{{icon:L.divIcon({{
-    html:`<div style="font-size:28px;line-height:1;animation:planeFly 1.5s ease-in-out infinite;transform:rotate(45deg);">&#x2708;&#xFE0F;</div>`,
-    className:"",iconSize:[30,30],iconAnchor:[15,15]}}),zIndexOffset:1000}}).addTo(map);
+    html:planeHtml,
+    className:"",iconSize:[32,32],iconAnchor:[16,16]}}),zIndexOffset:1000}}).addTo(map);
+
   var step=0;
-  (function fly(){{step=(step+1)%arc.length;planeMkr.setLatLng(arc[step]);
-    setTimeout(fly,(step<5||step>arc.length-5)?170:72);
+  (function fly(){{
+    step=(step+1)%arc.length;
+    var curr=arc[step];
+    var next=arc[(step+1)%arc.length];
+    planeMkr.setLatLng(curr);
+    var el=document.getElementById("sim-plane");
+    if(el && next){{
+      var h=getHeading(curr,next);
+      el.style.transform="rotate("+h.toFixed(1)+"deg)";
+    }}
+    setTimeout(fly,(step<5||step>arc.length-5)?150:65);
   }})();
 </script>
 </body>
@@ -529,37 +597,42 @@ def generate_google_maps_html(src_info, dst_info, distance_km, duration_hrs,
 # ─────────────────────────────────────────────────────────────
 if not st.session_state.has_calculated:
     # WELCOME BANNER
-    st.markdown(f"""
-    <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#0f2a47 100%);
-                border:1.5px solid #1e40af; border-radius:16px; padding:36px 28px;
-                text-align:center; margin:20px 0;">
-        <div style="font-size:56px; margin-bottom:10px;">✈️</div>
-        <h2 style="color:#38bdf8 !important; font-size:1.8rem; margin-bottom:10px;">
-            Ready to Analyze Your Airfare Route
-        </h2>
-        <p style="color:#94a3b8; font-size:15px; max-width:640px; margin:0 auto 22px auto;">
-            Currently configured:
-            <b style="color:#f8fafc;">{origin_city} ({AIRPORTS[origin_city]['code']})</b> ➔
-            <b style="color:#f8fafc;">{dest_city} ({AIRPORTS[dest_city]['code']})</b> on
-            <b style="color:#f8fafc;">{selected_airline}</b>
-            ({flight_class} Class, {days_left} days before departure).
-        </p>
-        <div style="display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-bottom:24px;">
-            <div style="background:#1e3a5f; border-radius:10px; padding:12px 20px; min-width:130px;">
-                <div style="color:#38bdf8; font-size:20px; font-weight:800;">{route_info['distance_km']} km</div>
-                <div style="color:#64748b; font-size:11px; margin-top:2px;">GREAT-CIRCLE DIST.</div>
-            </div>
-            <div style="background:#1e3a5f; border-radius:10px; padding:12px 20px; min-width:130px;">
-                <div style="color:#fbbf24; font-size:20px; font-weight:800;">{route_info['est_duration']} hrs</div>
-                <div style="color:#64748b; font-size:11px; margin-top:2px;">EST. FLIGHT TIME</div>
-            </div>
-            <div style="background:#1e3a5f; border-radius:10px; padding:12px 20px; min-width:130px;">
-                <div style="color:#34d399; font-size:20px; font-weight:800;">{route_info['co2_kg']} kg</div>
-                <div style="color:#64748b; font-size:11px; margin-top:2px;">CO₂ FOOTPRINT</div>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    landing_html = (
+        '<div style="background:radial-gradient(circle at top right, rgba(14,165,233,0.18), transparent 70%), linear-gradient(135deg, #090e1a 0%, #0e172a 50%, #090e1a 100%); '
+        'border:1.5px solid rgba(56,189,248,0.35); border-radius:18px; padding:38px 28px; text-align:center; margin:20px 0; '
+        'box-shadow:0 12px 40px rgba(0,0,0,0.7), 0 0 24px rgba(56,189,248,0.2);">'
+        '<div style="display:inline-flex; align-items:center; justify-content:center; width:68px; height:68px; '
+        'background:rgba(14,165,233,0.15); border:2px solid #38bdf8; border-radius:50%; margin-bottom:16px; '
+        'box-shadow:0 0 24px rgba(56,189,248,0.45);">'
+        '<span style="font-size:32px; color:#38bdf8; filter:drop-shadow(0 0 8px #38bdf8);">&#x2708;</span>'
+        '</div>'
+        '<h2 style="color:#38bdf8 !important; font-size:1.85rem; margin:0 0 10px 0; font-weight:800;">'
+        'Ready to Analyze Your Airfare Route'
+        '</h2>'
+        f'<p style="color:#94a3b8; font-size:15px; max-width:640px; margin:0 auto 24px auto; line-height:1.6;">'
+        f'Currently configured: '
+        f'<b style="color:#f8fafc;">{origin_city} ({AIRPORTS[origin_city]["code"]})</b> ➔ '
+        f'<b style="color:#f8fafc;">{dest_city} ({AIRPORTS[dest_city]["code"]})</b> on '
+        f'<b style="color:#38bdf8;">{selected_airline}</b> '
+        f'({flight_class} Class, {days_left} days before departure).'
+        '</p>'
+        '<div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-bottom:10px;">'
+        '<div style="background:rgba(30,58,95,0.7); border:1px solid rgba(56,189,248,0.35); border-radius:12px; padding:14px 22px; min-width:140px; box-shadow:0 4px 14px rgba(0,0,0,0.3);">'
+        f'<div style="color:#38bdf8; font-size:22px; font-weight:800;">{route_info["distance_km"]} km</div>'
+        '<div style="color:#94a3b8; font-size:11px; font-weight:700; margin-top:3px; letter-spacing:0.5px;">GREAT-CIRCLE DIST.</div>'
+        '</div>'
+        '<div style="background:rgba(30,58,95,0.7); border:1px solid rgba(251,191,36,0.35); border-radius:12px; padding:14px 22px; min-width:140px; box-shadow:0 4px 14px rgba(0,0,0,0.3);">'
+        f'<div style="color:#fbbf24; font-size:22px; font-weight:800;">{route_info["est_duration"]} hrs</div>'
+        '<div style="color:#94a3b8; font-size:11px; font-weight:700; margin-top:3px; letter-spacing:0.5px;">EST. FLIGHT TIME</div>'
+        '</div>'
+        '<div style="background:rgba(30,58,95,0.7); border:1px solid rgba(52,211,153,0.35); border-radius:12px; padding:14px 22px; min-width:140px; box-shadow:0 4px 14px rgba(0,0,0,0.3);">'
+        f'<div style="color:#34d399; font-size:22px; font-weight:800;">{route_info["co2_kg"]} kg</div>'
+        '<div style="color:#94a3b8; font-size:11px; font-weight:700; margin-top:3px; letter-spacing:0.5px;">CO₂ FOOTPRINT</div>'
+        '</div>'
+        '</div>'
+        '</div>'
+    )
+    st.markdown(landing_html, unsafe_allow_html=True)
 
     c_btn1, c_btn2, c_btn3 = st.columns([1, 2, 1])
     with c_btn2:
@@ -589,7 +662,7 @@ else:
         "🎯 Fare Prediction & Bill",
         "🏢 Multi-Airline Price Matrix",
         "🗺️ Interactive Flight Map",
-        "📊 AI Model Benchmark & Performance",
+        "📊 Machine Learning Performance & Benchmark",
         "🔍 Feature Drivers & Intelligence"
     ])
 
@@ -642,7 +715,7 @@ else:
                 with st.container(border=True):
                     if is_compare_all:
                         st.metric(
-                            label="🤖 ML Predicted Range (All Carriers)",
+                            label="ML Predicted Range (All Carriers)",
                             value=f"₹ {min_fare:,.0f} – ₹ {max_fare:,.0f}",
                             delta=f"Best: {eval_airline} (Avg ₹{avg_fare:,.0f})"
                         )
@@ -651,7 +724,7 @@ else:
                         )
                     else:
                         st.metric(
-                            label=f"🤖 ML Predicted Airfare",
+                            label=f"ML Predicted Airfare",
                             value=f"₹ {fare_val:,.0f}",
                             delta=f"{selected_airline} • {flight_class}"
                         )
@@ -665,7 +738,7 @@ else:
                         delta_str = f"{variance_info['variance_pct']:+.1f}% vs Best ML"
                         lowest_c = live_data.get('flights', [{}])[0].get('airline', 'OTA')
                         st.metric(
-                            label=f"🔴 Best Live Market ({lowest_c})",
+                            label=f"Best Live Market ({lowest_c})",
                             value=f"₹ {live_price:,.0f}",
                             delta=delta_str,
                             delta_color="inverse" if variance_info['variance_pct'] > 0 else "normal"
@@ -674,7 +747,7 @@ else:
                     elif carrier_live_match.get("has_selected"):
                         delta_str = f"{variance_info['variance_pct']:+.1f}% vs ML"
                         st.metric(
-                            label=f"🔴 Live {selected_airline} (Google Flights)",
+                            label=f"Live {selected_airline} (Google Flights)",
                             value=f"₹ {live_price:,.0f}",
                             delta=delta_str,
                             delta_color="inverse" if variance_info['variance_pct'] > 0 else "normal"
@@ -684,7 +757,7 @@ else:
                         delta_str = f"{variance_info['variance_pct']:+.1f}% vs ML"
                         lowest_c = carrier_live_match.get('lowest_carrier', 'OTA')
                         st.metric(
-                            label=f"🔴 Route Lowest Live ({lowest_c})",
+                            label=f"Route Lowest Live ({lowest_c})",
                             value=f"₹ {live_price:,.0f}",
                             delta=delta_str,
                             delta_color="inverse" if variance_info['variance_pct'] > 0 else "normal"
@@ -692,7 +765,7 @@ else:
                         st.caption(f"ℹ️ {selected_airline} has no published seat on this date")
                     else:
                         st.metric(
-                            label="🔴 Live Market (Google Flights)",
+                            label="Live Market (Google Flights)",
                             value="₹ Benchmark",
                             delta="Live feed idle"
                         )
@@ -741,91 +814,133 @@ else:
 
                     breakdown_items = [
                         ("Base Airfare", "Operations & Fleet Margin",
-                         breakdown["Base Fare"], "#38bdf8", "🔵"),
+                         breakdown["Base Fare"], "#38bdf8", "", "linear-gradient(90deg, #0284c7, #38bdf8)"),
                         ("Fuel Surcharge (YQ)", "Dynamic Demand Surcharge",
-                         breakdown["Fuel & Dynamic Surcharge (YQ)"], "#fbbf24", "🟡"),
+                         breakdown["Fuel & Dynamic Surcharge (YQ)"], "#fbbf24", "", "linear-gradient(90deg, #d97706, #fbbf24)"),
                         ("Airport Fees (UDF/PSF)", "Airport Development Fee + ASF",
-                         breakdown["Airport Development Fee (UDF/PSF)"], "#34d399", "🟢"),
+                         breakdown["Airport Development Fee (UDF/PSF)"], "#34d399", "", "linear-gradient(90deg, #059669, #34d399)"),
                         ("Statutory GST", "Goods & Services Tax on Aviation",
-                         breakdown["Goods & Services Tax (GST)"], "#c084fc", "🟣"),
+                         breakdown["Goods & Services Tax (GST)"], "#c084fc", "", "linear-gradient(90deg, #7c3aed, #c084fc)"),
                     ]
 
-                    # ── Custom HTML linear progress bars (color-matched, animated) ──
-                    bars_html = "<div style='margin-top:10px;'>"
-                    for short_label, desc, amt, col_code, emoji in breakdown_items:
+                    # ── Live Simulation Header Badge ──
+                    sim_header_badge = (
+                        "<div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;'>"
+                        "<div style='display:inline-flex; align-items:center; gap:7px; background:rgba(6,78,59,0.4); border:1px solid #10b981; border-radius:20px; padding:3px 12px;'>"
+                        "<span style='width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 10px #10b981; animation:simPulseDot 1.4s infinite;'></span>"
+                        "<span style='color:#34d399; font-size:11px; font-weight:800; letter-spacing:0.5px;'>DYNAMIC TARIFF SIMULATION ACTIVE</span>"
+                        "</div>"
+                        "<span style='color:#64748b; font-size:11px;'>Real-time AI Cost Allocation</span>"
+                        "</div>"
+                    )
+
+                    # ── Custom HTML linear progress bars with active glowing simulation ──
+                    bars_list = ["<div style='margin-top:8px;'>"]
+                    for idx, (short_label, desc, amt, col_code, emoji, grad) in enumerate(breakdown_items):
                         b_pct = (amt / fare_val) * 100
-                        bars_html += f"""
-                        <div style="margin-bottom:18px;">
-                            <div style="display:flex; justify-content:space-between;
-                                        align-items:baseline; margin-bottom:6px;">
-                                <div>
-                                    <span style="color:{col_code}; font-size:15px;">{emoji}</span>
-                                    <span style="color:#f8fafc; font-weight:700;
-                                                 font-size:13px; margin-left:4px;">
-                                        {short_label}
-                                    </span>
-                                    <span style="color:#64748b; font-size:11px;
-                                                 margin-left:6px;">— {desc}</span>
-                                </div>
-                                <div style="text-align:right; min-width:110px;">
-                                    <span style="color:{col_code}; font-weight:800;
-                                                 font-size:14px;">₹ {amt:,.0f}</span>
-                                    <span style="color:#64748b; font-size:11px;
-                                                 margin-left:4px;">({b_pct:.1f}%)</span>
-                                </div>
-                            </div>
-                            <div style="background:#0f172a; border-radius:6px;
-                                        height:10px; width:100%; overflow:hidden;
-                                        border:1px solid #1e293b;">
-                                <div style="
-                                    height:100%;
-                                    width:{b_pct:.2f}%;
-                                    background:linear-gradient(90deg, {col_code}cc, {col_code});
-                                    border-radius:6px;
-                                    box-shadow: 0 0 8px {col_code}88;
-                                    animation: growBar 1.2s ease-out forwards;
-                                    transform-origin: left;
-                                "></div>
-                            </div>
-                        </div>"""
-                    bars_html += "</div>"
+                        delay = idx * 0.15
+                        bars_list.append(
+                            f"<div style='margin-bottom:18px;'>"
+                            f"<div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;'>"
+                            f"<div>"
+                            f"<span style='color:{col_code}; font-size:14px; filter:drop-shadow(0 0 4px {col_code});'>{emoji}</span> "
+                            f"<span style='color:#f8fafc; font-weight:800; font-size:13.5px; margin-left:4px;'>{short_label}</span> "
+                            f"<span style='color:#94a3b8; font-size:11.5px; margin-left:6px;'>— {desc}</span>"
+                            f"</div>"
+                            f"<div style='text-align:right; min-width:115px;'>"
+                            f"<span style='color:{col_code}; font-weight:800; font-size:14.5px;'>₹ {amt:,.0f}</span> "
+                            f"<span style='color:#cbd5e1; font-weight:600; font-size:12px; margin-left:4px;'>({b_pct:.1f}%)</span>"
+                            f"</div>"
+                            f"</div>"
+                            f"<div style='background:rgba(15,23,42,0.85); border-radius:10px; height:13px; width:100%; overflow:hidden; border:1px solid rgba(56,189,248,0.25); box-shadow:inset 0 1px 3px rgba(0,0,0,0.6); position:relative;'>"
+                            f"<div style='height:100%; width:{b_pct:.2f}%; background:{grad}; border-radius:10px; box-shadow:0 0 12px {col_code}88; animation:growBar 1.2s cubic-bezier(0.16,1,0.3,1) {delay}s forwards, simBarPulse 3s infinite ease-in-out; transform-origin:left; position:relative; overflow:hidden;'>"
+                            f"<div class='bar-shimmer-sweep'></div>"
+                            f"</div>"
+                            f"</div>"
+                            f"</div>"
+                        )
+                    bars_list.append("</div>")
 
-                    # Stacked bar showing all components together
-                    stack_parts = ""
-                    for short_label, desc, amt, col_code, emoji in breakdown_items:
+                    # Combined fare composition stacked bar with live simulation sweep
+                    stack_segments = []
+                    legend_chips = []
+                    for short_label, desc, amt, col_code, emoji, grad in breakdown_items:
                         b_pct = (amt / fare_val) * 100
-                        stack_parts += f"""
-                        <div title="{short_label}: ₹{amt:,.0f} ({b_pct:.1f}%)"
-                             style="width:{b_pct:.2f}%; height:100%;
-                                    background:{col_code}; transition:width 0.5s;"></div>"""
+                        pct_label = f"{b_pct:.0f}%" if b_pct >= 8 else ""
+                        stack_segments.append(
+                            f"<div title='{short_label}: ₹{amt:,.0f} ({b_pct:.1f}%)' "
+                            f"style='width:{b_pct:.2f}%; height:100%; background:{grad}; "
+                            f"display:flex; align-items:center; justify-content:center; "
+                            f"color:#ffffff; font-weight:800; font-size:11px; text-shadow:0 1px 3px rgba(0,0,0,0.85); "
+                            f"border-right:1.5px solid rgba(15,23,42,0.85); position:relative;'>"
+                            f"{pct_label}</div>"
+                        )
+                        legend_chips.append(
+                            f"<div style='display:inline-flex; align-items:center; gap:6px; "
+                            f"background:rgba(30,41,59,0.85); border:1px solid {col_code}66; "
+                            f"border-radius:20px; padding:4px 11px; box-shadow:0 2px 6px rgba(0,0,0,0.35);'>"
+                            f"<span style='width:9px; height:9px; border-radius:50%; background:{col_code}; box-shadow:0 0 6px {col_code}; display:inline-block;'></span>"
+                            f"<span style='color:#e2e8f0; font-size:11.5px; font-weight:700;'>{short_label}</span>"
+                            f"<span style='color:{col_code}; font-size:11.5px; font-weight:800;'>₹{amt:,.0f}</span>"
+                            f"<span style='color:#94a3b8; font-size:10.5px;'>({b_pct:.1f}%)</span>"
+                            f"</div>"
+                        )
 
-                    bars_html += f"""
-                    <div style="margin:14px 0 8px 0;">
-                        <div style="color:#64748b; font-size:11px; font-weight:600;
-                                    margin-bottom:5px; letter-spacing:0.5px;">
-                            COMBINED FARE COMPOSITION
-                        </div>
-                        <div style="display:flex; height:16px; border-radius:8px;
-                                    overflow:hidden; border:1px solid #1e293b;
-                                    box-shadow:0 2px 8px rgba(0,0,0,0.4);">
-                            {stack_parts}
-                        </div>
-                        <div style="display:flex; gap:16px; margin-top:7px; flex-wrap:wrap;">"""
-
-                    for short_label, _, _, col_code, emoji in breakdown_items:
-                        bars_html += f"""
-                            <span style="font-size:11px; color:#94a3b8;">
-                                <span style="color:{col_code};">■</span> {short_label}
-                            </span>"""
-                    bars_html += "</div></div>"
+                    combined_html = (
+                        f"<div style='margin:22px 0 14px 0;'>"
+                        f"<div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;'>"
+                        f"<span style='color:#38bdf8; font-size:12px; font-weight:800; letter-spacing:0.8px;'>COMBINED FARE COMPOSITION & SIMULATION</span>"
+                        f"<span style='color:#94a3b8; font-size:11px; font-weight:600;'>100% Itemized Tariff Breakdown</span>"
+                        f"</div>"
+                        f"<div style='position:relative; height:28px; border-radius:14px; overflow:hidden; "
+                        f"border:2px solid #38bdf8; background:#0f172a; "
+                        f"box-shadow:0 4px 20px rgba(0,0,0,0.85), 0 0 16px rgba(56,189,248,0.5);'>"
+                        f"<div style='display:flex; width:100%; height:100%;'>"
+                        f"{''.join(stack_segments)}"
+                        f"</div>"
+                        f"<div class='shimmer-sweep'></div>"
+                        f"</div>"
+                        f"<div style='display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;'>"
+                        f"{''.join(legend_chips)}"
+                        f"</div>"
+                        f"</div>"
+                    )
 
                     st.markdown(f"""
                     <style>
                     @keyframes growBar {{
                         from {{ width: 0%; }}
                     }}
+                    @keyframes simPulseDot {{
+                        0%, 100% {{ opacity: 1; transform: scale(1); }}
+                        50% {{ opacity: 0.35; transform: scale(0.75); }}
+                    }}
+                    @keyframes simBarPulse {{
+                        0%, 100% {{ filter: brightness(1); }}
+                        50% {{ filter: brightness(1.22); }}
+                    }}
+                    @keyframes shimmerSweep {{
+                        0% {{ transform: translateX(-100%); }}
+                        100% {{ transform: translateX(250%); }}
+                    }}
+                    .bar-shimmer-sweep {{
+                        position: absolute;
+                        top: 0; left: 0; width: 60%; height: 100%;
+                        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+                        animation: shimmerSweep 2.5s infinite ease-in-out;
+                        pointer-events: none;
+                    }}
+                    .shimmer-sweep {{
+                        position: absolute;
+                        top: 0; left: 0; width: 50%; height: 100%;
+                        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+                        animation: shimmerSweep 3s infinite ease-in-out;
+                        pointer-events: none;
+                    }}
                     </style>
-                    {bars_html}
+                    {sim_header_badge}
+                    {''.join(bars_list)}
+                    {combined_html}
                     """, unsafe_allow_html=True)
 
                     st.markdown("---")
@@ -891,29 +1006,44 @@ else:
             fig_curve = px.line(
                 df_sim, x="Days Before Departure", y="Estimated Price (INR)",
                 markers=True,
-                title=f"Airfare Yield Curve: {origin_city} ➔ {dest_city} ({selected_airline} - {flight_class})",
+                title=f"Airfare Yield Curve & Price Simulation: {origin_city} ➔ {dest_city} ({selected_airline} - {flight_class})",
                 color_discrete_sequence=["#38bdf8"]
             )
+            fig_curve.update_traces(
+                fill='tozeroy',
+                fillcolor='rgba(56, 189, 248, 0.12)',
+                line=dict(color='#38bdf8', width=3.5, shape='spline'),
+                marker=dict(size=7, color='#fbbf24', line=dict(color='#0f172a', width=1.5)),
+                hovertemplate="<b>Day %{x}</b> before flight<br>Tariff: <b>₹%{y:,.0f}</b><extra></extra>"
+            )
             fig_curve.add_vline(
-                x=days_left, line_dash="dash", line_color="#f43f5e",
-                annotation_text=f"Selected: Day {days_left}",
-                annotation_font_color="#f43f5e"
+                x=days_left, line_dash="dash", line_color="#34d399", line_width=2.5,
+                annotation_text=f"✈ Booking: Day {days_left} (₹{fare_val:,.0f})",
+                annotation_font_color="#34d399",
+                annotation_font_size=12,
+                annotation_position="top right"
             )
             # Shade high-price zone (last 10 days)
             fig_curve.add_vrect(
                 x0=1, x1=10,
-                fillcolor="rgba(244,63,94,0.08)", line_width=0,
-                annotation_text="⚠️ Surge Zone", annotation_position="top left",
-                annotation_font_color="#f43f5e"
+                fillcolor="rgba(244,63,94,0.15)", line_width=1.5, line_color="rgba(244,63,94,0.45)",
+                annotation_text="🚨 Surge Zone (Days 1–10)", annotation_position="top left",
+                annotation_font_color="#f43f5e",
+                annotation_font_size=11
             )
-            fig_curve.update_xaxes(autorange="reversed", title="Days Before Departure")
-            fig_curve.update_yaxes(title="Estimated Airfare (₹)")
+            fig_curve.update_xaxes(
+                autorange="reversed", title="Days Before Departure (Decreasing ➔ Flight Day)",
+                gridcolor="#1e293b", tickfont=dict(color="#cbd5e1", size=11)
+            )
+            fig_curve.update_yaxes(
+                title="Estimated Airfare (₹)",
+                gridcolor="#1e293b", tickprefix="₹", tickfont=dict(color="#cbd5e1", size=11)
+            )
             fig_curve.update_layout(
-                template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)",
-                plot_bgcolor="rgba(0,0,0,0)", height=370,
-                margin=dict(l=20, r=20, t=40, b=20),
-                xaxis=dict(gridcolor="#1e293b"),
-                yaxis=dict(gridcolor="#1e293b")
+                template="plotly_dark", paper_bgcolor="rgba(15,23,42,0.6)",
+                plot_bgcolor="rgba(15,23,42,0.6)", height=390,
+                margin=dict(l=20, r=20, t=50, b=20),
+                hoverlabel=dict(bgcolor="#1e293b", font_size=12, font_family="Segoe UI")
             )
             st.plotly_chart(fig_curve, use_container_width=True)
 
@@ -938,7 +1068,7 @@ else:
                 use_container_width=True
             )
             st.caption(
-                "💡 Official 1-Page PDF Quotation — compatible with all phones, tablets & computers. "
+                "Official 1-Page PDF Quotation — compatible with all phones, tablets & computers. "
                 "Contains verified flight specs, itemised cost breakdown, and AI valuation advisory."
             )
 
@@ -963,12 +1093,12 @@ else:
         with mode_c1:
             pricing_source = st.radio(
                 "Select Pricing Intelligence Source:",
-                ["🔴 Live Real-Time Tariffs (Google Flights Feed)", "🤖 Supervised ML Model Benchmark"],
+                ["Live Real-Time Tariffs (Google Flights Feed)", "Supervised ML Model Benchmark"],
                 horizontal=True
             )
         with mode_c2:
             st.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
-            st.link_button("🌐 Open Live Search on Google Flights", live_gflights_url, use_container_width=True)
+            st.link_button("Open Live Search on Google Flights", live_gflights_url, use_container_width=True)
 
         # Baseline ML multi-carrier comparison
         df_multi = get_multi_carrier_comparison(
@@ -976,14 +1106,14 @@ else:
         )
 
         carrier_colors = {
-            "IndiGo":        "#38bdf8",
-            "Air India":     "#f43f5e",
-            "Vistara":       "#a855f7",
-            "AirAsia India": "#fb923c",
-            "SpiceJet":      "#fbbf24",
-            "GO FIRST":      "#34d399",
-            "Akasa Air":     "#c084fc",
-            "Air India Express": "#f97316"
+            "IndiGo":        "#00f0ff", # Neon Cyber Cyan
+            "Air India":     "#ff2a5f", # Vivid Neon Crimson
+            "Vistara":       "#a855f7", # Electric Purple
+            "AirAsia India": "#ff7700", # Luminescent Solar Orange
+            "SpiceJet":      "#fbbf24", # Laser Amber
+            "GO FIRST":      "#10b981", # Emerald Matrix Green
+            "Akasa Air":     "#c084fc", # Prism Violet
+            "Air India Express": "#f43f5e" # Coral Rose
         }
 
         if "Live Real-Time" in pricing_source:
@@ -1000,14 +1130,14 @@ else:
                 with lm_col2:
                     st.metric("Live Flights Online", f"{live_res['flight_count']} options", f"Travel Date: {live_res['date_str']}")
                 with lm_col3:
-                    st.metric("Live Feed Source", "🟢 Google Flights API", "15m Smart Cache")
+                    st.metric("Live Feed Source", "Google Flights API", "15m Smart Cache")
 
                 if selected_airline in live_res["carrier_best"]:
                     st.success(f"✅ Found live flights for your preferred carrier: **{selected_airline}** at **₹ {live_res['carrier_best'][selected_airline]['price']:,}**")
                 else:
                     st.info(f"ℹ️ **{selected_airline}** does not have published direct seats on Google Flights for **{dep_date_str}**. Showing available active carriers on this route below.")
 
-                st.markdown("#### ✈️ Live Bookable Airline Tariffs (Cheapest Found per Carrier)")
+                st.markdown("#### Live Bookable Airline Tariffs (Cheapest Found per Carrier)")
 
                 # Build live carrier cards
                 live_cards_html = []
@@ -1056,7 +1186,7 @@ else:
                 components.html(grid_live_doc, height=200 if len(live_cards_html) <= 3 else 390, scrolling=False)
 
                 st.markdown("---")
-                st.markdown("#### 📊 Live Market Fare vs ML Prediction by Carrier")
+                st.markdown("#### Live Market Fare vs ML Prediction by Carrier")
 
                 comp_carrier_data = []
                 for _, ml_r in df_multi.iterrows():
@@ -1084,13 +1214,13 @@ else:
                 fig_live_vs_ml = go.Figure()
                 fig_live_vs_ml.add_trace(go.Bar(
                     x=df_carrier_comp["Airline"], y=df_carrier_comp["ML Predicted Fare (₹)"],
-                    name="🤖 ML Prediction Baseline", marker_color="#3b82f6",
+                    name="ML Prediction Baseline", marker_color="#3b82f6",
                     text=df_carrier_comp["ML Predicted Fare (₹)"].apply(lambda x: f"₹{x:,.0f}" if pd.notnull(x) else "N/A"),
                     textposition="auto"
                 ))
                 fig_live_vs_ml.add_trace(go.Bar(
                     x=df_carrier_comp["Airline"], y=df_carrier_comp["Live Google Flights Fare (₹)"],
-                    name="🔴 Live Market (Google Flights)", marker_color="#10b981",
+                    name="Live Market (Google Flights)", marker_color="#10b981",
                     text=df_carrier_comp["Live Google Flights Fare (₹)"].apply(lambda x: f"₹{x:,.0f}" if pd.notnull(x) else "No Live Seat"),
                     textposition="auto"
                 ))
@@ -1106,7 +1236,7 @@ else:
                 )
                 st.plotly_chart(fig_live_vs_ml, use_container_width=True)
 
-                st.markdown("#### 📋 Real-Time Flights Schedule (Online OTA Feed)")
+                st.markdown("#### Real-Time Flights Schedule (Online OTA Feed)")
                 df_flights_table = pd.DataFrame(live_res["flights"])
                 st.dataframe(
                     df_flights_table[['airline', 'price', 'stops_label', 'duration_hours', 'departure_time', 'arrival_time', 'aircraft', 'source']]
@@ -1174,7 +1304,7 @@ else:
             components.html(grid_full_html, height=420, scrolling=False)
 
             st.markdown("---")
-            st.markdown("#### 📋 Comprehensive Carrier Comparison Table")
+            st.markdown("#### Comprehensive Carrier Comparison Table")
 
             fig_compare = px.bar(
                 df_multi, x="Airline", y="Estimated_Fare",
@@ -1224,11 +1354,11 @@ else:
         gm_col1, gm_col2 = st.columns([3.5, 1.5])
         with gm_col1:
             st.markdown(
-                "💡 Use the **layer switcher** (top-right) to toggle between "
+                "Use the **layer switcher** (top-right) to toggle between "
                 "Google Satellite, Streets, Terrain, and Traffic views."
             )
         with gm_col2:
-            st.link_button("🌐 Open in Google Maps", gmaps_url, use_container_width=True)
+            st.link_button("Open in Google Maps", gmaps_url, use_container_width=True)
 
         # Resolve stopover hub airport if flight has 1 stop
         stopover_info = None
@@ -1282,11 +1412,11 @@ else:
                 use_container_width=True
             )
 
-            st.markdown("### 📈 Interactive Regression Diagnostics")
+            st.markdown("### Interactive Regression Diagnostics")
 
             # R² bar chart
             fig_bench = go.Figure()
-            colors_bench = ['#475569', '#475569', '#0ea5e9', '#34d399', '#64748b']
+            colors_bench = ['#334155', '#4f46e5', '#06b6d4', '#10b981', '#8b5cf6']
             fig_bench.add_trace(go.Bar(
                 x=metrics_df['Model'], y=metrics_df['R2'],
                 name='R² Score',
@@ -1304,7 +1434,7 @@ else:
             )
             st.plotly_chart(fig_bench, use_container_width=True)
 
-            st.markdown("#### 📸 Publication Diagnostic Plots")
+            st.markdown("#### Publication Diagnostic Plots")
             pcol1, pcol2 = st.columns(2)
             with pcol1:
                 pva_img = os.path.join(PLOTS_DIR, "predicted_vs_actual.png")
@@ -1340,7 +1470,7 @@ else:
                     df_imp, x="Importance_Percent", y="Feature", orientation="h",
                     title="Relative Feature Importance Contribution (%)",
                     color="Importance_Percent",
-                    color_continuous_scale=[[0, "#1e3a5f"], [0.5, "#0ea5e9"], [1, "#38bdf8"]],
+                    color_continuous_scale=[[0, "#4338ca"], [0.4, "#0284c7"], [0.8, "#06b6d4"], [1, "#34d399"]],
                     template="plotly_dark", text="Importance_Percent"
                 )
                 fig_imp.update_traces(
@@ -1358,7 +1488,7 @@ else:
 
         with fi_col2:
             if importance_list:
-                st.markdown("##### 🏆 Ranked Component Impact")
+                st.markdown("##### Ranked Component Impact")
                 df_imp_display = pd.DataFrame(importance_list).sort_values(
                     "Importance_Percent", ascending=False
                 )
